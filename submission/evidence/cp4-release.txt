@@ -1,0 +1,33 @@
+$ python src/run.py release --candidate release/bundles/v2.yaml --judge-timeout 0.3
+baseline : n=20 (chấm 13, coverage 65.0%) | score 79.5% [cat 92.3%, pri 69.2%, esc 76.9%] | json_valid 100.0% | tool_err 0.0% | p95 1074 ms | cost/item $0.000064
+candidate: n=20 (chấm 13, coverage 65.0%) | score 94.9% [cat 92.3%, pri 100.0%, esc 92.3%] | json_valid 100.0% | tool_err 0.0% | p95 1156 ms | cost/item $0.000095
+
+GATE (gate-v1): INCONCLUSIVE
+  - baseline: judge_coverage=0.65 < min_judge_coverage=0.9
+  - candidate: judge_coverage=0.65 < min_judge_coverage=0.9
+
+=> PAUSED | release rel-c1b6d03fa7 | candidate v2 | production hiện tại: v1
+   evidence: {'baseline': 'submission/reports/rel-c1b6d03fa7-baseline.json', 'candidate': 'submission/reports/rel-c1b6d03fa7-candidate.json', 'gate': 'submission/reports/rel-c1b6d03fa7-gate.json'}
+
+$ python src/run.py release --candidate release/bundles/v2.yaml
+baseline : n=20 (chấm 20, coverage 100.0%) | score 75.0% [cat 90.0%, pri 65.0%, esc 70.0%] | json_valid 100.0% | tool_err 0.0% | p95 1074 ms | cost/item $0.000064
+candidate: n=20 (chấm 20, coverage 100.0%) | score 91.7% [cat 90.0%, pri 90.0%, esc 95.0%] | json_valid 100.0% | tool_err 0.0% | p95 1156 ms | cost/item $0.000095
+
+GATE (gate-v1): PASS
+  [OK ] json_valid_rate          1.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [OK ] score_drop              -0.1667 <= 0.02
+  [OK ] p95_latency_ratio        1.0764 <= 1.3
+  [OK ] cost_ratio               1.4844 <= 2.0
+
+=> PROMOTED | release rel-cf3ea996a7 | candidate v2 | production hiện tại: v2
+   evidence: {'baseline': 'submission/reports/rel-cf3ea996a7-baseline.json', 'candidate': 'submission/reports/rel-cf3ea996a7-candidate.json', 'gate': 'submission/reports/rel-cf3ea996a7-gate.json'}
+
+$ python src/run.py status
+production -> v2 sha256:95bb17c7122086b9 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:95bb17c7122086b9 logix-mini release/bundles/v2.yaml | v2: thêm luật P1/P2/P3 rõ ràng, luật escalate (khi nào chuyển cấp) và 2 ví dụ mẫu để sửa field yếu nhất ở baseline v1 (priority 65%, escalate 70%); giữ nguyên model logix-mini, temperature 0.2, tool schema <- production
+
+Audit gần nhất:
+  2026-12-12T08:14:30+00:00 rel-c1b6d03fa7 INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T08:14:37+00:00 rel-cf3ea996a7 PASS         promoted           v2 -> production v2

@@ -1,0 +1,15 @@
+$ python src/run.py eval --bundle scratch/v1-temp09.yaml
+v1-temp09.yaml [sha256:a20cae0b039ee835] dataset ds-ac6552e359
+  n=20 (chấm 20, coverage 100.0%) | score 70.0% [cat 90.0%, pri 65.0%, esc 55.0%] | json_valid 100.0% | tool_err 0.0% | p95 1074 ms | cost/item $0.000064
+  report: C:\Users\vuqt1\Desktop\ai in action\day26\K5-Track2-DAY26-HoXuanVu-2A202603406-LLMOps-AgentOps-Release-Observability\submission\reports\eval-v1-temp09-a20cae0b.json
+
+$ python src/run.py gate --baseline submission/reports/eval-v1-417e8368.json --candidate submission/reports/eval-v1-temp09-a20cae0b.json --out submission/reports/gate-cp3-temp09.json
+
+GATE (gate-v1): FAIL
+  [OK ] json_valid_rate          1.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [X  ] score_drop               0.0500 <= 0.02
+  [OK ] p95_latency_ratio        1.0000 <= 1.3
+  [OK ] cost_ratio               1.0000 <= 2.0
+  - score_drop = 0.0500 không đạt (<= 0.02)
+exit=1

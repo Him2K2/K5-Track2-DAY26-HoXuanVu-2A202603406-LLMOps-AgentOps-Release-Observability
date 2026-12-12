@@ -1,0 +1,65 @@
+{
+  "name": "logix-ops-triage",
+  "versions": [
+    {
+      "version": 1,
+      "digest": "sha256:417e8368e80dc27a",
+      "bundle_path": "release/bundles/v1.yaml",
+      "model": "logix-mini",
+      "commit_message": "v1 baseline production",
+      "created_at": "2026-12-12T08:13:55+00:00",
+      "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:95bb17c7122086b9",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "v2: thêm luật P1/P2/P3 rõ ràng, luật escalate (khi nào chuyển cấp) và 2 ví dụ mẫu để sửa field yếu nhất ở baseline v1 (priority 65%, escalate 70%); giữ nguyên model logix-mini, temperature 0.2, tool schema",
+      "created_at": "2026-12-12T08:14:30+00:00",
+      "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:58f6bb4dbcbcd188",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-pro",
+      "commit_message": "Nâng model để tăng chất lượng phân loại",
+      "created_at": "2026-12-12T08:14:47+00:00",
+      "langfuse_version": 3
+    }
+  ],
+  "labels": {
+    "production": 2
+  },
+  "label_history": [
+    {
+      "label": "production",
+      "from": null,
+      "to": 1,
+      "at": "2026-12-12T08:13:56+00:00",
+      "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T08:14:37+00:00",
+      "reason": "gate PASS (rel-cf3ea996a7)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T08:14:54+00:00",
+      "reason": "override emergency-promotion-v1: Sales yêu cầu lên ngay tối nay để demo chất lượng phân loại cho khách VIP; chấp nhận rủi ro cost/latency tạm thời (INC-2606, rel-7bca153825)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T08:15:02+00:00",
+      "reason": "rollback: v3-hotfix (logix-pro) làm cost/item x16.6 và p95 x1.75 trên production sau override; quay về v2 đã qua gate (INC-2606)"
+    }
+  ]
+}
